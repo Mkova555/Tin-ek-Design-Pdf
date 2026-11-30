@@ -1,0 +1,6 @@
+{
+  "name": "LexArhiv",
+  "description": "Sigurni pravni i poslovni arhiv: upload/download datoteka, AES enkripcija dokumentacije, slaganje dopisa, rokovi, planer, imenik, baza riješenih sporova te uređivanje slika, dokumenata i videa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

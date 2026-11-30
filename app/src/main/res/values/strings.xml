@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">LexArhiv</string>
+    <string name="nav_overview">Pregled</string>
+    <string name="nav_archive">Arhiv</string>
+    <string name="nav_planner">Planer</string>
+    <string name="nav_cases">Sporovi</string>
+    <string name="nav_studio">Studio</string>
+</resources>
