@@ -16,27 +16,29 @@ export default defineConfig({
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/icon-maskable-512.png',
+        'images/img_empty_vault.jpg',
+        'images/img_auth_hero.jpg',
+        'fonts/playfair_display.ttf',
+        'fonts/plus_jakarta_sans.ttf',
+        'fonts/jetbrains_mono.ttf',
         'fonts/DejaVuSans.ttf',
-        'fonts/DejaVuSans-Bold.ttf',
-        'fonts/DejaVuSerif.ttf',
-        'fonts/DejaVuSerif-Bold.ttf',
-        'fonts/DejaVuSansMono.ttf'
+        'fonts/DejaVuSans-Bold.ttf'
       ],
       manifest: {
         id: './',
-        name: 'Tinčekov-PDF — Osobni PDF preglednik i kreator',
-        short_name: 'Tinčekov-PDF',
+        name: 'LexArhiv — Moja privatna arhiva',
+        short_name: 'LexArhiv',
         description:
-          'Lokalni PDF preglednik, kreator, pretvarač, spajanje, vodeni žig, potpis i OCR — radi potpuno u pregledniku i offline.',
+          'Privatna šifrirana arhiva dokumenata, dopisa, rokova, planera, adresara, riješenih sporova i studija medija — radi lokalno i bez interneta.',
         lang: 'hr',
         start_url: './',
         scope: './',
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone'],
         orientation: 'any',
-        theme_color: '#b91c1c',
-        background_color: '#f8fafc',
-        categories: ['productivity', 'utilities'],
+        theme_color: '#0F1E36',
+        background_color: '#0B1220',
+        categories: ['productivity', 'utilities', 'business'],
         icons: [
           {
             src: './icons/icon-192.png',
@@ -59,7 +61,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,ttf,mjs,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,ttf,woff2}'],
         maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
         navigateFallback: 'index.html'
       }

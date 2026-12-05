@@ -1,10 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#b91c1c"/>
-  <path d="M144 96h164l84 84v236a28 28 0 0 1-28 28H144a28 28 0 0 1-28-28V124a28 28 0 0 1 28-28Z" fill="#ffffff"/>
-  <path d="M308 96v60a24 24 0 0 0 24 24h60l-84-84Z" fill="#fecaca"/>
-  <rect x="160" y="216" width="192" height="24" rx="12" fill="#0f172a"/>
-  <rect x="160" y="264" width="152" height="20" rx="10" fill="#64748b"/>
-  <rect x="160" y="308" width="172" height="20" rx="10" fill="#64748b"/>
-  <rect x="160" y="356" width="96" height="36" rx="8" fill="#b91c1c"/>
-  <text x="208" y="381" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="22" fill="#ffffff">PDF</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0F1E36" />
+  <path
+    d="M32 10L50 18V33C50 44.2 42.2 51.6 32 55C21.8 51.6 14 44.2 14 33V18L32 10Z"
+    stroke="#E5B85C"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 20V40M23 41H41M22 25H42M22 25L18.5 34H25.5L22 25ZM42 25L38.5 34H45.5L42 25Z"
+    stroke="#E5B85C"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

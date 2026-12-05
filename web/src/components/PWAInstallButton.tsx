@@ -8,13 +8,13 @@ interface BeforeInstallPromptEvent extends Event {
 
 declare global {
   interface Window {
-    __tincekovDeferredPrompt?: BeforeInstallPromptEvent | null;
+    __lexArhivDeferredPrompt?: BeforeInstallPromptEvent | null;
   }
 }
 
 export function PWAInstallButton() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(
-    () => (typeof window !== 'undefined' ? window.__tincekovDeferredPrompt ?? null : null)
+    () => (typeof window !== 'undefined' ? window.__lexArhivDeferredPrompt ?? null : null)
   );
   const [isInstalled, setIsInstalled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -30,11 +30,11 @@ export function PWAInstallButton() {
     const onPrompt = (e: Event) => {
       e.preventDefault();
       const promptEvent = e as BeforeInstallPromptEvent;
-      window.__tincekovDeferredPrompt = promptEvent;
+      window.__lexArhivDeferredPrompt = promptEvent;
       setDeferredPrompt(promptEvent);
     };
     const onInstalled = () => {
-      window.__tincekovDeferredPrompt = null;
+      window.__lexArhivDeferredPrompt = null;
       setDeferredPrompt(null);
       setIsInstalled(true);
       setShowGuide(false);
@@ -48,7 +48,7 @@ export function PWAInstallButton() {
   }, []);
 
   const triggerInstall = async () => {
-    const prompt = deferredPrompt ?? window.__tincekovDeferredPrompt;
+    const prompt = deferredPrompt ?? window.__lexArhivDeferredPrompt;
     if (!prompt) {
       setShowGuide(true);
       return;
@@ -56,7 +56,7 @@ export function PWAInstallButton() {
     try {
       await prompt.prompt();
       const { outcome } = await prompt.userChoice;
-      window.__tincekovDeferredPrompt = null;
+      window.__lexArhivDeferredPrompt = null;
       setDeferredPrompt(null);
       if (outcome === 'accepted') {
         setIsInstalled(true);
@@ -70,8 +70,8 @@ export function PWAInstallButton() {
   if (isInstalled) {
     return (
       <span
-        className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700 whitespace-nowrap shrink-0"
-        title="Aplikacija je instalirana na ovom uređaju i radi offline"
+        className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-[#D7EFE3] dark:bg-[#1E6B4B]/25 text-[#1E6B4B] dark:text-[#6EE7B7] border border-[#1E6B4B]/20 whitespace-nowrap shrink-0"
+        title="LexArhiv je instaliran na ovom uređaju i radi bez interneta"
       >
         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span>Instalirano (PWA)</span>
@@ -90,10 +90,10 @@ export function PWAInstallButton() {
             setShowGuide(true);
           }
         }}
-        aria-label="Instaliraj Tinčekov-PDF na laptop ili mobitel"
-        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 md:py-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 text-red-800 dark:text-red-200 bg-red-50 hover:bg-red-100 dark:bg-red-950/50 dark:hover:bg-red-950/80 border border-red-200 dark:border-red-800 cursor-pointer"
+        aria-label="Instaliraj LexArhiv na laptop ili računalo"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap shrink-0 bg-[#F6E8C8] text-[#422C00] hover:bg-[#EFE0BA] dark:bg-[#B8862B]/20 dark:text-[#E5B85C] dark:hover:bg-[#B8862B]/30 border border-[#B8862B]/40 cursor-pointer"
       >
-        <Download className="w-3.5 h-3.5 shrink-0 text-red-700 dark:text-red-400" aria-hidden="true" />
+        <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         <span className="sm:hidden">Instaliraj</span>
         <span className="hidden sm:inline">Instaliraj na laptop</span>
       </button>
@@ -101,22 +101,22 @@ export function PWAInstallButton() {
       {deferredPrompt && !dismissedBanner && (
         <div
           role="region"
-          aria-label="Ponuda za instalaciju aplikacije"
-          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-3.5 flex items-center gap-2.5"
+          aria-label="Ponuda za instalaciju LexArhiva"
+          className="fixed bottom-4 right-4 z-40 max-w-sm rounded-2xl bg-white dark:bg-[#131E31] border border-[#D4CEC0] dark:border-[#2D3E59] shadow-xl p-3.5 flex items-center gap-3"
         >
-          <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-[#0F1E36] text-[#E5B85C] flex items-center justify-center shrink-0">
             <Laptop className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-slate-900 dark:text-white">Tinčekov-PDF</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Instaliraj kao samostalnu desktop aplikaciju
+            <p className="text-xs font-bold text-[#182230] dark:text-[#F1ECE1]">LexArhiv Desktop</p>
+            <p className="text-[11px] text-[#5A6577] dark:text-[#A7B2C4]">
+              Instaliraj kao privatnu desktop aplikaciju
             </p>
           </div>
           <button
             type="button"
             onClick={() => void triggerInstall()}
-            className="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-red-700 hover:bg-red-800 text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#0F1E36] hover:bg-[#1D3354] dark:bg-[#E5B85C] dark:text-[#0F1E36] text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
             Instaliraj
           </button>
@@ -124,7 +124,7 @@ export function PWAInstallButton() {
             type="button"
             onClick={() => setDismissedBanner(true)}
             aria-label="Sakrij ponudu za instalaciju"
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded shrink-0"
+            className="p-1 text-[#5A6577] hover:text-[#182230] dark:text-[#A7B2C4] dark:hover:text-white rounded shrink-0 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
@@ -136,20 +136,20 @@ export function PWAInstallButton() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="pwa-guide-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-[1px] p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4"
         >
-          <div className="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#131E31] border border-[#D4CEC0] dark:border-[#2D3E59] p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#0F1E36] text-[#E5B85C] flex items-center justify-center shrink-0">
                   <MonitorSmartphone className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 id="pwa-guide-title" className="text-sm font-semibold text-slate-900 dark:text-white">
-                    Instalacija Tinčekov-PDF na laptop
+                  <h2 id="pwa-guide-title" className="text-sm font-bold text-[#182230] dark:text-[#F1ECE1]">
+                    Instalacija LexArhiva na laptop
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Radi kao samostalna aplikacija na radnoj površini i bez interneta.
+                  <p className="text-xs text-[#5A6577] dark:text-[#A7B2C4]">
+                    Radi kao samostalni program na uređaju i bez internetske veze.
                   </p>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export function PWAInstallButton() {
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="Zatvori upute"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded"
+                className="p-1 text-[#5A6577] hover:text-[#182230] dark:text-[#A7B2C4] dark:hover:text-white rounded cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -167,30 +167,30 @@ export function PWAInstallButton() {
               <button
                 type="button"
                 onClick={() => void triggerInstall()}
-                className="w-full py-2.5 px-4 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#B8862B] hover:bg-[#9F7322] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" aria-hidden="true" />
                 <span>Instaliraj odmah jednim klikom</span>
               </button>
             )}
 
-            <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
-              <p className="font-semibold text-slate-900 dark:text-white">
+            <div className="rounded-xl border border-[#D4CEC0] dark:border-[#2D3E59] bg-[#F8F6F0] dark:bg-[#0B1220] p-4 space-y-2.5 text-xs text-[#182230] dark:text-[#F1ECE1]">
+              <p className="font-semibold text-[#B8862B] dark:text-[#E5B85C]">
                 Upute za desktop preglednike:
               </p>
-              <ul className="space-y-1.5 leading-relaxed">
+              <ul className="space-y-1.5 leading-relaxed text-[#5A6577] dark:text-[#A7B2C4]">
                 <li>
-                  <strong>Google Chrome / Microsoft Edge (Windows, Mac, Linux):</strong> Kliknite ikonu
-                  monitora sa strelicom na desnoj strani adresne trake (ili izbornik ⋮ →{' '}
-                  <em>Instaliraj Tinčekov-PDF</em>).
+                  <strong className="text-[#182230] dark:text-[#F1ECE1]">Chrome / Edge (Windows, Mac, Linux):</strong>{' '}
+                  Kliknite ikonu monitora sa strelicom na desnoj strani adresne trake (ili izbornik ⋮ →{' '}
+                  <em>Instaliraj LexArhiv</em>).
                 </li>
                 <li>
-                  <strong>Safari (macOS):</strong> U gornjem izborniku odaberite{' '}
-                  <em>Datoteka (File) → Dodaj u Dock (Add to Dock)</em>.
+                  <strong className="text-[#182230] dark:text-[#F1ECE1]">Safari (macOS):</strong>{' '}
+                  Odaberite <em>Datoteka (File) → Dodaj u Dock (Add to Dock)</em>.
                 </li>
                 <li>
-                  <strong>Mobitel / Tablet:</strong> U izborniku preglednika odaberite{' '}
-                  <em>Instaliraj aplikaciju</em> ili <em>Dodaj na početni zaslon</em>.
+                  <strong className="text-[#182230] dark:text-[#F1ECE1]">Mobitel / Tablet:</strong>{' '}
+                  Odaberite <em>Instaliraj aplikaciju</em> ili <em>Dodaj na početni zaslon</em>.
                 </li>
               </ul>
             </div>
@@ -198,7 +198,7 @@ export function PWAInstallButton() {
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="w-full py-2 px-4 rounded-lg bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white text-xs font-semibold transition-colors cursor-pointer"
+              className="w-full py-2 px-4 rounded-xl bg-[#0F1E36] text-white hover:bg-[#1D3354] dark:bg-[#1D2B42] dark:text-[#F1ECE1] text-xs font-semibold transition-colors cursor-pointer"
             >
               Zatvori
             </button>

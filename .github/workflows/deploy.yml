@@ -1,4 +1,4 @@
-name: Deploy Tinčekov-PDF Web PWA to Pages
+name: Deploy LexArhiv Web PWA to Pages
 
 on:
   push:

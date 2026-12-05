@@ -28,7 +28,7 @@ if (typeof promiseWithStatic.withResolvers !== 'function') {
 // Capture beforeinstallprompt globally before React mounts
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
-  window.__tincekovDeferredPrompt = e as never;
+  window.__lexArhivDeferredPrompt = e as never;
 });
 
 registerSW({
@@ -48,22 +48,22 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('Tinčekov-PDF error:', error, info);
+    console.error('LexArhiv error:', error, info);
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
-          <div className="max-w-md w-full rounded-xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
-            <h1 className="text-base font-bold text-slate-900">
-              Došlo je do pogreške pri pokretanju
+        <div className="min-h-screen flex items-center justify-center bg-[#0B1220] p-6">
+          <div className="max-w-md w-full rounded-2xl bg-[#131E31] border border-[#2D3E59] p-6 space-y-3 shadow-lg">
+            <h1 className="text-base font-bold text-[#F1ECE1]">
+              Došlo je do pogreške pri pokretanju LexArhiva
             </h1>
-            <p className="text-xs text-slate-600">{this.state.message}</p>
+            <p className="text-xs text-[#A7B2C4]">{this.state.message}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-red-700 text-white hover:bg-red-800 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold rounded-xl bg-[#E5B85C] text-[#0F1E36] hover:bg-[#d5a74d] cursor-pointer"
             >
               Ponovno učitaj aplikaciju
             </button>
